@@ -1,134 +1,173 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
 
+    const API = "https://catalogo-admin.paypaldongah.workers.dev/api/public/products";
+
+    const gallery = document.querySelector(".gallery");
     const search = document.getElementById("search");
-    const cards = document.querySelectorAll(".product-card");
     const categoryButtons = document.querySelectorAll(".categories button");
 
+    let products = [];
     let selectedCategory = "Todos";
 
-    // Mensagem quando não existem resultados
-    const empty = document.createElement("p");
-    empty.textContent = "No collections found.";
-    empty.style.textAlign = "center";
-    empty.style.margin = "30px";
-    empty.hidden = true;
+    function escapeHTML(text) {
+        return String(text ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
 
-    document.querySelector(".gallery").after(empty);
+    async function loadProducts() {
+        gallery.innerHTML = "<p>Loading collections...</p>";
 
-    // Pesquisa e filtros
-    function filterProducts() {
+        try {
+            const response = await fetch(API);
 
+            if (!response.ok) {
+                throw new Error("Could not load products");
+            }
+
+            products = await response.json();
+
+            renderProducts();
+
+        } catch (error) {
+            gallery.innerHTML =
+                "<p>Unable to load collections. Please try again later.</p>";
+            console.error(error);
+        }
+    }
+
+    function renderProducts() {
         const query = search.value.toLowerCase().trim();
-        let visible = 0;
 
-        cards.forEach(card => {
-
-            const title = card.querySelector("h3").textContent.toLowerCase();
-            const description = card.querySelector(".description").textContent.toLowerCase();
-            const label = card.querySelector(".product-label").textContent.toLowerCase();
+        const filtered = products.filter(product => {
 
             const matchesSearch =
-                title.includes(query) || description.includes(query);
+                product.title.toLowerCase().includes(query) ||
+                (product.description || "").toLowerCase().includes(query);
 
             const matchesCategory =
                 selectedCategory === "Todos" ||
-                label.includes(selectedCategory.toLowerCase());
+                (product.category || "").toLowerCase() ===
+                selectedCategory.toLowerCase();
 
-            if (matchesSearch && matchesCategory) {
-                card.style.display = "";
-                visible++;
-            } else {
-                card.style.display = "none";
-            }
+            return matchesSearch && matchesCategory;
         });
 
-        empty.hidden = visible !== 0;
+        gallery.innerHTML = "";
+
+        if (filtered.length === 0) {
+            gallery.innerHTML = "<p>No collections found.</p>";
+            return;
+        }
+
+        filtered.forEach(product => {
+
+            const card = document.createElement("article");
+            card.className = "product-card";
+
+            card.innerHTML = `
+                <div class="product-image">
+                    <img src="${escapeHTML(product.image)}"
+                         alt="${escapeHTML(product.title)}">
+                    <span class="product-label">
+                        ${escapeHTML(product.category)}
+                    </span>
+                </div>
+
+                <div class="product-info">
+                    <h3>${escapeHTML(product.title)}</h3>
+
+                    <p class="description">
+                        ${escapeHTML(product.description)}
+                    </p>
+
+                    <div class="product-details">
+                        <span>${escapeHTML(product.file_count)} FILES</span>
+                        <span>${escapeHTML(product.size)}</span>
+                    </div>
+
+                    <div class="price">$${Number(product.price).toFixed(2)}</div>
+
+                    <div class="product-actions">
+                        <button class="preview-btn">PREVIEW</button>
+                        <a href="#contacto" class="buy-btn">
+                            BUY NOW<br>$${Number(product.price).toFixed(2)}
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            const previewButton = card.querySelector(".preview-btn");
+
+            previewButton.addEventListener("click", () => {
+                showPreview(product);
+            });
+
+            gallery.appendChild(card);
+        });
     }
 
-    search.addEventListener("input", filterProducts);
+    function showPreview(product) {
+
+        const modal = document.createElement("div");
+        modal.className = "preview-modal active";
+
+        modal.innerHTML = `
+            <div class="preview-content">
+                <button class="close-preview">&times;</button>
+                <img class="preview-image"
+                     src="${escapeHTML(product.image)}"
+                     alt="Preview">
+                <h2 class="preview-title">
+                    ${escapeHTML(product.title)}
+                </h2>
+                <p class="preview-description">
+                    ${escapeHTML(product.description)}
+                </p>
+                <div class="preview-information">
+                    ${escapeHTML(product.size)} |
+                    ${escapeHTML(product.file_count)} FILES
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+        document.body.style.overflow = "hidden";
+
+        function closeModal() {
+            modal.remove();
+            document.body.style.overflow = "";
+        }
+
+        modal.querySelector(".close-preview")
+            .addEventListener("click", closeModal);
+
+        modal.addEventListener("click", event => {
+            if (event.target === modal) closeModal();
+        });
+    }
+
+    search.addEventListener("input", renderProducts);
 
     categoryButtons.forEach(button => {
-
         button.addEventListener("click", () => {
 
-            categoryButtons.forEach(btn => btn.classList.remove("active"));
+            categoryButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
 
             button.classList.add("active");
 
             selectedCategory = button.dataset.category;
 
-            filterProducts();
+            renderProducts();
         });
-
     });
 
-    // Janela de Preview
-    const modal = document.createElement("div");
-
-    modal.className = "preview-modal";
-
-    modal.innerHTML = `
-        <div class="preview-content">
-            <button class="close-preview">&times;</button>
-            <img class="preview-image" src="" alt="Product preview">
-            <h2 class="preview-title"></h2>
-            <p class="preview-description"></p>
-            <div class="preview-information"></div>
-        </div>
-    `;
-
-    document.body.appendChild(modal);
-
-    const closeButton = modal.querySelector(".close-preview");
-
-    cards.forEach(card => {
-
-        const previewButton = card.querySelector(".preview-btn");
-
-        previewButton.addEventListener("click", () => {
-
-            modal.querySelector(".preview-image").src =
-                card.querySelector("img").src;
-
-            modal.querySelector(".preview-title").textContent =
-                card.querySelector("h3").textContent;
-
-            modal.querySelector(".preview-description").textContent =
-                card.querySelector(".description").textContent;
-
-            modal.querySelector(".preview-information").textContent =
-                card.querySelector(".product-details").textContent;
-
-            modal.classList.add("active");
-
-            document.body.style.overflow = "hidden";
-        });
-
-    });
-
-    function closePreview() {
-
-        modal.classList.remove("active");
-
-        document.body.style.overflow = "";
-    }
-
-    closeButton.addEventListener("click", closePreview);
-
-    modal.addEventListener("click", event => {
-
-        if (event.target === modal) {
-            closePreview();
-        }
-
-    });
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape") {
-            closePreview();
-        }
-
-    });
+    await loadProducts();
 
 });
