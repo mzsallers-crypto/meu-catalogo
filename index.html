@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#111111">
-    <title>YOUR BRAND | Catálogo</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YOUR BRAND | Digital Collection</title>
+
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -14,53 +15,155 @@
     <div class="logo">YOUR<span>BRAND</span></div>
 
     <nav>
-        <a href="#">Início</a>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#">Home</a>
+        <a href="#catalogo">Collections</a>
+        <a href="#contacto">Contact</a>
     </nav>
 </header>
 
 <section class="hero">
     <div class="hero-content">
-        <span class="badge">CATÁLOGO EXCLUSIVO</span>
-        <h1>Descobre novos conteúdos.</h1>
-        <p>Explora a nossa coleção e encontra aquilo que procuras.</p>
-        <a href="#catalogo" class="button">Explorar catálogo</a>
+        <span class="badge">DIGITAL COLLECTION</span>
+
+        <h1>Exclusive Digital Collections</h1>
+
+        <p>
+            Discover our digital collections.
+            Explore exclusive packages and new arrivals.
+        </p>
+
+        <a href="#catalogo" class="button">
+            Explore Collections
+        </a>
     </div>
 </section>
 
-<section class="catalog" id="catalogo">
+<main class="catalog" id="catalogo">
 
     <div class="section-title">
-        <div>
-            <span class="subtitle">COLEÇÃO</span>
-            <h2>Explorar conteúdos</h2>
-        </div>
+        <span class="subtitle">OUR PRODUCTS</span>
+        <h2>Latest Collections</h2>
     </div>
 
     <input
         type="search"
         id="search"
-        placeholder="Pesquisar conteúdos..."
+        placeholder="Search collections..."
     >
 
     <div class="categories">
-        <button class="active" data-category="Todos">Todos</button>
-        <button data-category="Fotografias">Fotografias</button>
-        <button data-category="Vídeos">Vídeos</button>
-        <button data-category="Novidades">Novidades</button>
+        <button class="active" data-category="Todos">All</button>
+        <button data-category="Popular">Popular</button>
+        <button data-category="New">New Arrivals</button>
+        <button data-category="Offers">Offers</button>
     </div>
 
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery">
 
-    <p id="empty" hidden>Nenhum conteúdo encontrado.</p>
+        <!-- PRODUCT 1 -->
 
-</section>
+        <article class="product-card">
+
+            <div class="product-image">
+                <img
+                    src="images/collection-01.jpg"
+                    alt="Collection 01"
+                >
+                <span class="product-label">POPULAR</span>
+            </div>
+
+            <div class="product-info">
+
+                <h3>Premium Collection 2026</h3>
+
+                <p class="description">
+                    Exclusive digital collection with updated content.
+                </p>
+
+                <div class="product-details">
+                    <span>280+ FILES</span>
+                    <span>6 GB</span>
+                </div>
+
+                <div class="price">$40</div>
+
+                <div class="product-actions">
+
+                    <button class="preview-btn"
+                        data-preview="collection-01">
+                        PREVIEW
+                    </button>
+
+                    <a href="#contacto" class="buy-btn">
+                        BUY NOW<br>$40
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 2 -->
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img
+                    src="images/collection-02.jpg"
+                    alt="Collection 02"
+                >
+
+                <span class="product-label">NEW</span>
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>New Collection 2026</h3>
+
+                <p class="description">
+                    Fresh digital content with exclusive updates.
+                </p>
+
+                <div class="product-details">
+                    <span>2000+ FILES</span>
+                    <span>10 GB</span>
+                </div>
+
+                <div class="price">$45</div>
+
+                <div class="product-actions">
+
+                    <button class="preview-btn"
+                        data-preview="collection-02">
+                        PREVIEW
+                    </button>
+
+                    <a href="#contacto" class="buy-btn">
+                        BUY NOW<br>$45
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</main>
 
 <footer id="contacto">
+
     <h3>YOUR BRAND</h3>
-    <p>© 2026 Todos os direitos reservados.</p>
-    <p>Plataforma destinada exclusivamente a adultos.</p>
+
+    <p>Digital Collections</p>
+
+    <p>© 2026 All Rights Reserved.</p>
+
 </footer>
 
 <script src="script.js"></script>
