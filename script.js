@@ -68,7 +68,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const card = document.createElement("article");
             card.className = "product-card";
+const price = Number(product.price).toFixed(2);
 
+const message = `Hello! I would like to purchase:
+
+${product.title}
+Price: $${price}
+
+Please send me the payment options and methods as soon as possible.
+Thank you!`;
+
+const telegramURL = `https://t.me/urfavoritemz?text=${encodeURIComponent(message)}`;
             card.innerHTML = `
                 <div class="product-image">
                     <img src="${escapeHTML(product.image)}"
@@ -94,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                     <div class="product-actions">
                         <button class="preview-btn">PREVIEW</button>
-                        <a href="#contacto" class="buy-btn">
+                        <a href="${telegramURL}" target="_blank" rel="noopener noreferrer" class="buy-btn">
                             BUY NOW<br>$${Number(product.price).toFixed(2)}
                         </a>
                     </div>
