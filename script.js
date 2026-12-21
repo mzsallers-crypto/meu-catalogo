@@ -122,43 +122,44 @@ const telegramURL = `https://t.me/urfavoritemz?text=${encodeURIComponent(message
     }
 
     function showPreview(product) {
+    const modal = document.createElement("div");
+    modal.className = "preview-modal active";
 
-        const modal = document.createElement("div");
-        modal.className = "preview-modal active";
+    const media = product.preview_url
+        ? `<video class="preview-video" controls autoplay playsinline>
+            <source src="${escapeHTML(product.preview_url)}" type="video/mp4">
+           </video>`
+        : `<img class="preview-image" src="${escapeHTML(product.image)}" alt="Preview">`;
 
-        modal.innerHTML = `
-            <div class="preview-content">
-                <button class="close-preview">&times;</button>
-                <img class="preview-image"
-                     src="${escapeHTML(product.image)}"
-                     alt="Preview">
-                <h2 class="preview-title">
-                    ${escapeHTML(product.title)}
-                </h2>
-                <p class="preview-description">
-                    ${escapeHTML(product.description)}
-                </p>
-                <div class="preview-information">
-                    ${escapeHTML(product.size)} |
-                    ${escapeHTML(product.file_count)} FILES
-                </div>
+    modal.innerHTML = `
+        <div class="preview-content">
+            <button class="close-preview">&times;</button>
+            ${media}
+            <h2 class="preview-title">${escapeHTML(product.title)}</h2>
+            <p class="preview-description">${escapeHTML(product.description)}</p>
+            <div class="preview-information">
+                ${escapeHTML(product.size)} |
+                ${escapeHTML(product.file_count)} FILES
             </div>
-        `;
+        </div>
+    `;
 
-        document.body.appendChild(modal);
-        document.body.style.overflow = "hidden";
+    document.body.appendChild(modal);
+    document.body.style.overflow = "hidden";
 
-        function closeModal() {
-            modal.remove();
-            document.body.style.overflow = "";
-        }
+    function closeModal() {
+        const video = modal.querySelector("video");
+        if (video) video.pause();
+        modal.remove();
+        document.body.style.overflow = "";
+    }
 
-        modal.querySelector(".close-preview")
-            .addEventListener("click", closeModal);
+    modal.querySelector(".close-preview")
+        .addEventListener("click", closeModal);
 
-        modal.addEventListener("click", event => {
-            if (event.target === modal) closeModal();
-        });
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal();
+    });
     }
 
     search.addEventListener("input", renderProducts);
