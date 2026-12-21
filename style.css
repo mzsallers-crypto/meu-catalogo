@@ -565,3 +565,32 @@ footer {
     color: #326d61;
     font-weight: bold;
 }
+/* VIDEO PREVIEW */
+.preview-video {
+    width: 100%;
+    max-height: 70vh;
+    display: block;
+    object-fit: contain;
+    background: #000;
+    border-radius: 10px;
+}
+
+.preview-content {
+    width: 90%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    position: relative;
+}
+
+.preview-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.92);
+}
